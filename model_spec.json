@@ -1,0 +1,88 @@
+{
+  "author": "Ultralytics",
+  "class_index_mapping": {
+    "0": "Checkerboard",
+    "1": "L_Marker",
+    "2": "X_Marker"
+  },
+  "evaluation_scope": {
+    "class_channels": "All three class channels represent marker hypotheses for localization.",
+    "marker_shape_evaluated": false
+  },
+  "input": {
+    "color_order": "RGB",
+    "coordinate_inversion": "Undo letterbox padding and scale before adding source-window pixel offsets.",
+    "dtype": "float32",
+    "fixed_spatial_size": [
+      640,
+      640
+    ],
+    "layout": "NCHW",
+    "name": "images",
+    "resize": {
+      "auto_stride_padding": false,
+      "interpolation": "bilinear",
+      "method": "centered letterbox",
+      "padding_rgb": [
+        114,
+        114,
+        114
+      ],
+      "preserve_aspect_ratio": true,
+      "rounding": "round(delta / 2 - 0.1) for left/top and round(delta / 2 + 0.1) for right/bottom"
+    },
+    "shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "value_range": [
+      0.0,
+      1.0
+    ]
+  },
+  "license": "AGPL-3.0 License (https://ultralytics.com/license)",
+  "model_spec_version": "1.0",
+  "onnx_sha256": "4821bbba71a37fa34cd074ee94f2901aea5084909aee041820797fbd6f5b2e49",
+  "output": {
+    "box_format": "center_x_center_y_width_height",
+    "candidate_count": 8400,
+    "channel_slices": {
+      "box_xywh_input_pixels": [
+        0,
+        4
+      ],
+      "class_probabilities": [
+        4,
+        7
+      ],
+      "keypoint_xy_input_pixels": [
+        7,
+        9
+      ]
+    },
+    "class_score_semantics": "Three per-class sigmoid probabilities; no separate objectness channel.",
+    "dtype": "float32",
+    "keypoint_semantics": "One decoded (x, y) keypoint in model-input pixel coordinates; no visibility channel.",
+    "layout": "BCN",
+    "name": "output0",
+    "shape": [
+      1,
+      9,
+      8400
+    ]
+  },
+  "postprocessing": {
+    "consumer_must_implement": [
+      "confidence filtering",
+      "NMS or fusion",
+      "letterbox coordinate inversion",
+      "cross-window duplicate handling"
+    ],
+    "nms_or_fusion_included": false,
+    "reference_localization_score": "Maximum of the three class probabilities; do not multiply by objectness because no objectness channel exists."
+  },
+  "source_raster_variability": "Source rasters may vary in band count, dtype, mask representation, GSD, dimensions, and CRS. Adapting raster data to the model input contract is the consumer's responsibility.",
+  "task": "pose"
+}
