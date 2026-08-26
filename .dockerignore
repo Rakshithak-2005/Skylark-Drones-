@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+.git/
+*.tif
+*.onnx
+*.zip
+data/
+output/
+wheels/
+starter_submission_extracted/
+Skylark_GCP_Inference_Pipeline_Assignment_v1/
